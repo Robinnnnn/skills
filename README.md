@@ -13,6 +13,7 @@ Practical agent skills for collaboration, design, video, and music.
 | [motion-explainer](skills/motion-explainer/SKILL.md) | Create animated explainers and product walkthroughs with Remotion. [Demo](https://x.com/swaglord__420/status/2110095975620702386). |
 | [dj-set-ripper](skills/dj-set-ripper/SKILL.md) | Extract a DJ set's tracklist and source its individual tracks. |
 | [dj-mp3-sourcer](skills/dj-mp3-sourcer/SKILL.md) | Find the requested track version, download accessible audio, or return a purchase link. |
+| [daily-nba-schedule](skills/daily-nba-schedule/SKILL.md) | List a day's NBA games with tip times, where each game can be watched, and each team's win probability from prediction markets. |
 
 ## Install
 
