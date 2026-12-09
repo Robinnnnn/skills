@@ -14,6 +14,7 @@ Practical agent skills for collaboration, design, video, and music.
 | [dj-set-ripper](skills/dj-set-ripper/SKILL.md) | Extract a DJ set's tracklist and source its individual tracks. |
 | [dj-mp3-sourcer](skills/dj-mp3-sourcer/SKILL.md) | Find the requested track version, download accessible audio, or return a purchase link. |
 | [daily-nba-schedule](skills/daily-nba-schedule/SKILL.md) | List a day's NBA games with tip times, where each game can be watched, and each team's win probability from prediction markets. |
+| [youtube-guitar-tab](skills/youtube-guitar-tab/SKILL.md) | Transcribe a solo guitar video to source-timed tablature, Guitar Pro and MIDI with visual fingering checks. |
 
 ## Install
 
