@@ -1,6 +1,6 @@
 ---
 name: yt-guitar-tabs
-description: Transcribe a YouTube solo guitar performance to timestamped tablature, Guitar Pro and MIDI, with local note detection and per-attack video fingering checks through OpenRouter.
+description: Transcribe a YouTube solo guitar performance to timestamped tablature, Guitar Pro and MIDI, with local note detection and per-attack video fingering checks through OpenRouter. Review a saved phrase independently using local source frames.
 ---
 
 # YouTube guitar tab
@@ -19,3 +19,17 @@ Transcribe the full recording from the beginning, including when the supplied UR
 Deliver tab.txt, tab.gp5, performance.mid, notes.json and decisions.json from guitar-tabs/VIDEO_ID/. Include the title, source, tuning, representative uncertain timestamps, omitted unplayable detections and cost coverage. ASCII and MIDI retain source-clock timing. GP5 starts at the first attack and approximates rhythms on a 120 BPM grid. Inspect the actual video and surrounding sustains before proposing string changes. A visual vote ranks the suggested shapes. Obscured hands, full mixes and slides can reduce accuracy.
 
 If YouTube declines delivery, report the source failure. If visual review fails, keep the tab, MIDI, media and cache. Run the same command to resume saved successful checks. Report known USD charges and incomplete receipts separately.
+
+## Review a phrase
+
+To double-check a passage, use its saved run and source-clock times. This command runs offline with Python 3, FFmpeg and ffprobe. It creates a new folder and preserves the original exports.
+
+```sh
+/path/to/yt-guitar-tabs/scripts/transcribe --review-phrase guitar-tabs/VIDEO_ID --start 0:08 --end 0:14
+```
+
+It uses the cached video. Pass `--video original.mp4` when the original is elsewhere or the cache contains a transformed view. The end time is exclusive. Open the resulting `index.html`, play the phrase with its lead-in and tail, and inspect the before/on/after frames for each numbered attack. The stills use actual frame presentation timestamps. The context video starts at the source time printed below it. The unranked choices use only detected pitches, tuning, capo and playable fret spans. `phrase.json` also includes neighboring pitches and sustains.
+
+For each disputed attack, follow the plucking and fretting hands. Re-establish string orientation and fret landmarks after a camera cut. Distinguish a finger touching a string from one hovering above it. An open string can ring alongside a high fretted note. Identify the plucked string and check that it can sound free of the fretting hand or capo. A hidden fingertip alone cannot establish an open string. Use neighboring attacks and sustaining strings to rule out impossible moves.
+
+Report the exact source time, proposed string/fret or **unclear**, and the frame or audible cue supporting it. Note cuts, blur and blocked contacts where relevant. Compare your independent observations with the existing tab only after recording them. The review packet leaves score changes to a separate editing step.

@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ "${1:-}" = "--review-phrase" ]; then
+    shift
+    exec python3 "$here/phrase_review.py" "$@"
+fi
 for tool in uv ffmpeg ffprobe; do
     command -v "$tool" >/dev/null || { echo "Install $tool and retry." >&2; exit 1; }
 done
