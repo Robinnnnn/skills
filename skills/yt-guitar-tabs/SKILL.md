@@ -1,5 +1,5 @@
 ---
-name: youtube-guitar-tab
+name: yt-guitar-tabs
 description: Transcribe a YouTube solo guitar performance to timestamped tablature, Guitar Pro and MIDI, with local note detection and per-attack video fingering checks through OpenRouter.
 ---
 
@@ -8,8 +8,8 @@ description: Transcribe a YouTube solo guitar performance to timestamped tablatu
 Use the supplied video URL. Work in an output directory separate from the skill. On macOS, Linux or WSL, use uv, FFmpeg (with ffprobe) and Deno on PATH. The launcher provisions Python 3.11 and pinned analysis packages in the user's cache. Resolve the launcher from this skill’s installation directory.
 
 ```sh
-/path/to/youtube-guitar-tab/scripts/transcribe --check --output local-check
-/path/to/youtube-guitar-tab/scripts/transcribe 'https://youtu.be/VIDEO_ID'
+/path/to/yt-guitar-tabs/scripts/transcribe --check --output local-check
+/path/to/yt-guitar-tabs/scripts/transcribe 'https://youtu.be/VIDEO_ID'
 ```
 
 The free check generates audio and writes tab, MIDI and GP5 without a key. For the video run, use OPENROUTER_API_KEY from the user's environment and confirm the task authorizes paid video review. Never print the key or ask for its value in chat. Basic Pitch ONNX detects notes locally and the mapper selects playable fingerings. For each attack, a short clip and up to three candidate shapes go to Gemini Decision 1 on OpenRouter. A separate metered agent may incur token charges in addition to the Gemini calls. A subscription-based agent uses its own plan limits.

@@ -4,11 +4,15 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 for tool in uv ffmpeg ffprobe; do
     command -v "$tool" >/dev/null || { echo "Install $tool and retry." >&2; exit 1; }
 done
-environment="${XDG_CACHE_HOME:-$HOME/.cache}/video-to-tabs/$(cksum < "$here/requirements.txt" | cut -d' ' -f1)-py311"
+environment="${XDG_CACHE_HOME:-$HOME/.cache}/yt-guitar-tabs/$(cksum < "$here/requirements.txt" | cut -d' ' -f1)-py311"
 if [ ! -f "$environment/.ready" ]; then
     uv venv --allow-existing --python 3.11 "$environment"
     uv pip install --python "$environment/bin/python" -r "$here/requirements.txt"
     uv pip install --python "$environment/bin/python" --no-deps basic-pitch==0.4.0
     touch "$environment/.ready"
+fi
+if [ "${1:-}" = --python ]; then
+    printf '%s\n' "$environment/bin/python"
+    exit 0
 fi
 PATH="$environment/bin:$PATH" exec "$environment/bin/python" "$here/local.py" "$@"
