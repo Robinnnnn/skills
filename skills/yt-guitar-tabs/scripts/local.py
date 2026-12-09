@@ -114,7 +114,7 @@ def run(args):
         cost = {"currency":"USD","reported_requests":len(known),"completed_requests":len(results),
                 "known_subtotal_usd":subtotal,
                 "total_usd":subtotal if complete and len(known)==len(events) else None,
-                "scope":"Saved successful Decisions responses for this transcription; excludes unreported or failed requests."}
+                "scope":"Saved successful Gemini Decisions 1 responses for this transcription; excludes unreported or failed requests."}
         save_json(dest/"decisions.json",{"model":MODEL,"complete":complete,"attacks":len(events),
                                         "summary":dict(sorted(counts.items())),"cost":cost,"results":sorted(results,key=lambda r:r["time"])})
         print(f"Reviewed {len(results)}/{len(events)} attacks",flush=True)
@@ -132,7 +132,7 @@ if __name__ == "__main__":
     parser.add_argument("--tuning",default="E2,A2,D3,G3,B3,E4",help="Open strings low to high, before capo")
     parser.add_argument("--capo",type=int,default=0)
     parser.add_argument("--frets",type=int,default=22,help="Last physical fret on the instrument")
-    parser.add_argument("--workers",type=int,default=4,help="Concurrent Decisions requests")
+    parser.add_argument("--workers",type=int,default=4,help="Concurrent Gemini Decisions 1 requests")
     try:
         run(parser.parse_args())
     except (ValueError, OSError) as exc:

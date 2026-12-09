@@ -12,7 +12,7 @@ Use the supplied video URL. Work in an output directory separate from the skill.
 /path/to/yt-guitar-tabs/scripts/transcribe 'https://youtu.be/VIDEO_ID'
 ```
 
-The free check generates audio and writes tab, MIDI and GP5 without a key. For the video run, use OPENROUTER_API_KEY from the user's environment and confirm the task authorizes paid video review. Never print the key or ask for its value in chat. Basic Pitch ONNX detects notes locally and the mapper selects playable fingerings. For each attack, a short clip and up to three candidate shapes go to Gemini Decision 1 on OpenRouter. A separate metered agent may incur token charges in addition to the Gemini calls. A subscription-based agent uses its own plan limits.
+The free check generates audio and writes tab, MIDI and GP5 without a key. For the video run, use OPENROUTER_API_KEY from the user's environment and confirm the task authorizes paid video review. Never print the key or ask for its value in chat. Basic Pitch ONNX detects notes locally and the mapper selects playable fingerings. For each attack, a short clip and up to three candidate shapes go to Gemini Decisions 1 on OpenRouter. A separate metered agent may incur token charges in addition to the video checks. A subscription-based agent uses its own plan limits.
 
 Transcribe the full recording from the beginning, including when the supplied URL contains a timestamp. Defaults are six strings in standard tuning, no capo and 22 frets. For another setup, pass e.g. `--tuning D2,A2,D3,G3,B3,E4 --capo 2 --frets 22` and report it. Frets are relative to the capo. Use `--output DIRECTORY` for another destination or alternate tuning.
 
