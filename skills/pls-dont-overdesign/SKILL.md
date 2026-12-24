@@ -1,6 +1,6 @@
 ---
 name: pls-dont-overdesign
-description: Keep interfaces and visual mockups free of unnecessary copy and decoration. Use when designing or refining UI, especially when the user asks for simplicity, less clutter, or visual review.
+description: Simplify interface copy, visuals, and interactions. Use when designing or refining UI, especially when the user asks for simplicity, less clutter, or visual review.
 ---
 
 # Please Don't Overdesign
@@ -8,16 +8,22 @@ description: Keep interfaces and visual mockups free of unnecessary copy and dec
 No fluff. Keep visual overhead low.
 
 - Start with the content and actions the user asked for. Every added element needs a concrete purpose.
-- Omit copy that explains the obvious. Keep explanations that resolve ambiguity or help someone complete a task.
-- Avoid repeating information across headings, badges, counters, and status lines.
+- Study how real products handle the same task. Look at their flows and states as well as the finished screen, then adapt patterns to the project.
+- Use plain labels that name the thing or action. Cut slogans, filler, and copy that repeats what headings, controls, or nearby metadata already convey. Keep explanations that resolve ambiguity or help someone complete a task.
 - Use spacing, alignment, and typography for hierarchy. Add borders, cards, shadows, and icons only when they improve usability.
-- Reserve stronger color, weight, and backgrounds for meaningful priority or state. Avoid stacking treatments when fewer communicate equally clearly.
+- Skip decorative colored stripes down the left edge of cards or rows. Reserve badges for exceptions that need attention and show routine status as quiet text when useful. Use the fewest visual treatments needed to communicate priority and state.
 - Work within the project's visual language. Preserve distinctive type, color, imagery, and density when they serve the experience.
 - Do not fill empty space just because it is available.
 - For appearance-only review, use a static mockup at the requested fidelity. Add interaction when requested or needed to evaluate behavior.
 - Preserve necessary controls, labels, feedback, legibility, and accessibility, including keyboard focus and ways to distinguish states beyond color alone.
 
-Before handing over, remove anything whose absence would not make the result harder to understand or use.
+## Interaction
+
+- Keep one dialog open at a time. Use inline controls or steps in the same dialog for related work, and give longer workflows their own screen.
+- When a row has one primary action, make the whole row a keyboard-accessible link or button. Keep any secondary controls separately operable.
+- Reserve space for late-loading media and content so controls stay in place. Use one shared layout for loading, empty, and populated states, with skeleton placeholders sized to the content they replace.
+
+Review the result against the user's main task. Cut any remaining copy, decoration, or controls whose removal leaves the task equally clear and easy to complete.
 
 ## Example: a contents panel
 
